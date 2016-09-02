@@ -127,3 +127,204 @@ colindex <- round((cnt/maxcnt)*length(colors))
 print(colindex)
 lines(inter,col= colors[colindex[[1]]],lwd=0.8)
 }
+
+
+2 Show the coverage of each carrier according to the number of flight records in each year.
+> tab2016 <- table(data2016[,'CARRIER'])
+> pie(tab2016,labels = names(tab2016),main="Occupation of Airlines from January 2016 to March 2016")
+
+> tab2015 <- table(data2015[,'CARRIER'])
+> pie(tab2015,labels = names(tab2015),main="Occupation of Airlines in 2015")
+
+> tab2014 <- table(data2014[,'CARRIER'])
+> pie(tab2014,labels = names(tab2014),main="Occupation of Airlines in 2014")
+> tab2013 <- table(data2013[,'CARRIER'])
+> pie(tab2013,labels = names(tab2013),main="Occupation of Airlines in 2013")
+> tab2012 <- table(data2012[,'CARRIER'])
+> pie(tab2012,labels = names(tab2012),main="Occupation of Airlines in 2012")
+> tab2011 <- table(data2011[,'CARRIER'])
+> pie(tab2011,labels = names(tab2011),main="Occupation of Airlines in 2011")
+
+
+3 What is the range of departure delay of top six Airlines Co. in  year 2016, 2015, 2014, 2013, 2012 and 2011? 
+
+> top6_2015 <- c("WN","DL","AA","OO","EV","UA")
+> top6_2014 <- c("WN","DL","EV","OO","AA","UA")
+> top6_2013 <- c("WN","DL","EV","OO","AA","UA")
+> top6_2012 <- c("WN","EV","DL","OO","UA","AA")
+> top6_2011 <- c("WN","DL","OO","AA","MQ","XE")
+
+> data2016top6 <- data2016 %>% filter(CARRIER %in% top6_2016)
+> data2015top6 <- data2015 %>% filter(CARRIER %in% top6_2015)
+> data2014top6 <- data2014 %>% filter(CARRIER %in% top6_2014)
+> data2013top6 <- data2013 %>% filter(CARRIER %in% top6_2013)
+> data2012top6 <- data2012 %>% filter(CARRIER %in% top6_2012)
+> data2011top6 <- data2011 %>% filter(CARRIER %in% top6_2011)
+
+> data2016top6$CARRIER <- factor(data2016top6$CARRIER,levels = c("WN","AA","DL","OO","EV","UA"))
+> data2015top6$CARRIER <- factor(data2015top6$CARRIER,levels = c("WN","DL","AA","OO","EV","UA"))
+> data2014top6$CARRIER <- factor(data2014top6$CARRIER,levels = c("WN","DL","EV","OO","AA","UA"))
+> data2013top6$CARRIER <- factor(data2013top6$CARRIER,levels = c("WN","DL","EV","OO","AA","UA"))
+> data2012top6$CARRIER <- factor(data2012top6$CARRIER,levels = c("WN","EV","DL","OO","UA","AA"))
+> data2011top6$CARRIER <- factor(data2011top6$CARRIER,levels = c("WN","DL","OO","AA","MQ","XE"))
+
+
+> boxplot(ARR_DELAY ~ CARRIER,data = data2016top6,main = "Range of Arrive Delay of top 6 Airlines in 2016",varwidth = TRUE,notch = TRUE,col = 2:6,xlab="Carriers",ylab="Arrive Delay")
+> boxplot(ARR_DELAY ~ CARRIER,data = data2015top6,main = "Range of Arrive Delay of top 6 carriers in 2015",varwidth = TRUE,notch = TRUE,col = 2:6,xlab="Carriers",ylab="Arrive Delay")
+> boxplot(ARR_DELAY ~ CARRIER,data = data2014top6,main = "Range of Arrive Delay of top 6 carriers in 2014",varwidth = TRUE,notch = TRUE,col = 2:6,xlab="Carriers",ylab="Arrive Delay")
+> boxplot(ARR_DELAY ~ CARRIER,data = data2013top6,main = "Range of Arrive Delay of top 6 carriers in 2013",varwidth = TRUE,notch = TRUE,col = 2:6,xlab="Carriers",ylab="Arrive Delay")
+> boxplot(ARR_DELAY ~ CARRIER,data = data2012top6,main = "Range of Arrive Delay of top 6 carriers in 2012",varwidth = TRUE,notch = TRUE,col = 2:6,xlab="Carriers",ylab="Arrive Delay")
+> boxplot(ARR_DELAY ~ CARRIER,data = data2011top6,main = "Range of Arrive Delay of top 6 carriers in 2011",varwidth = TRUE,notch = TRUE,col = 2:6,xlab="Carriers",ylab="Arrive Delay")
+
+
+> data2016top6$CARRIER <- factor(data2016top6$CARRIER,levels = c("WN","AA","DL","OO","EV","UA"))
+> data2015top6$CARRIER <- factor(data2015top6$CARRIER,levels = c("WN","DL","AA","OO","EV","UA"))
+> data2014top6$CARRIER <- factor(data2014top6$CARRIER,levels = c("WN","DL","EV","OO","AA","UA"))
+> data2013top6$CARRIER <- factor(data2013top6$CARRIER,levels = c("WN","DL","EV","OO","AA","UA"))
+> data2012top6$CARRIER <- factor(data2012top6$CARRIER,levels = c("WN","EV","DL","OO","UA","AA"))
+> data2011top6$CARRIER <- factor(data2011top6$CARRIER,levels = c("WN","DL","OO","AA","MQ","XE"))
+> boxplot(ARR_DELAY ~ CARRIER,data = data2015top6,main = "Range of Arrive Delay of top 6 carriers in 2015",varwidth = TRUE,notch = TRUE,col = 2:6,xlab="Carriers",ylab="Arrive Delay")
+> boxplot(DEP_DELAY ~ CARRIER,data = data2015top6,main = "Range of Departure Delay of top 6 carriers in 2015",varwidth = TRUE,notch = TRUE,col = 2:6,ylab="Departure Delay")
+> boxplot(DEP_DELAY ~ CARRIER,data = data2015top6,main = "Range of Departure Delay of top 6 carriers in 2015",varwidth = TRUE,notch = TRUE,col = 2:6,ylab="Departure Delay",names=top6_2015)
+> boxplot(DEP_DELAY ~ CARRIER,data = data2016top6,main = "Range of Departure Delay of top 6 carriers in 2016",varwidth = TRUE,notch = TRUE,col = 2:6,ylab="Departure Delay",names=top6_2016)
+
+> boxplot(ARR_DELAY ~ CARRIER,data = data2016top6,main = "Range of Arrival Delay of top 6 carriers in 2016",varwidth = TRUE,notch = TRUE,ylab="Arrival Delay(in minutes, early arrival show negative numbers.)",names=top6_2016,col=c("red","green","deepskyblue","yellow","orange","darkred"))
+
+
+4 What is the range of departure delay of the top six companies in year 2016, 2015, 2014, 2013, 2012 and 2011? 
+
+> boxplot(DEP_DELAY ~ CARRIER,data = data2015top6,main = "Range of Departure Delay of top 6 carriers in 2015",varwidth = TRUE,notch = TRUE,col = 2:6,ylab="Departure Delay")
+
+> par(mfrow=c(3,2))
+> boxplot(DEP_DELAY ~ CARRIER,data = data2016top6,main = "Range of Departure Delay of top 6 airlines in 2016",varwidth = TRUE,notch = TRUE,ylab="Departure Delay",names=top6_2016,col=c("red","green","deepskyblue","yellow","orange","darkred"))
+> boxplot(DEP_DELAY ~ CARRIER,data = data2015top6,main = "Range of Departure Delay of top 6 airlines in 2015",varwidth = TRUE,notch = TRUE,ylab="Departure Delay",names=top6_2015,col=c("red","green","deepskyblue","yellow","orange","darkred"))
+> boxplot(DEP_DELAY ~ CARRIER,data = data2014top6,main = "Range of Departure Delay of top 6 airlines in 2014",varwidth = TRUE,notch = TRUE,ylab="Departure Delay",names=top6_2014,col=c("red","green","deepskyblue","yellow","orange","darkred"))
+> boxplot(DEP_DELAY ~ CARRIER,data = data2013top6,main = "Range of Departure Delay of top 6 airlines in 2013",varwidth = TRUE,notch = TRUE,ylab="Departure Delay",names=top6_2013,col=c("red","green","deepskyblue","yellow","orange","darkred"))
+> boxplot(DEP_DELAY ~ CARRIER,data = data2012top6,main = "Range of Departure Delay of top 6 airlines in 2012",varwidth = TRUE,notch = TRUE,ylab="Departure Delay",names=top6_2012,col=c("red","green","deepskyblue","yellow","orange","darkred"))
+> boxplot(DEP_DELAY ~ CARRIER,data = data2011top6,main = "Range of Departure Delay of top 6 airlines in 2011",varwidth = TRUE,notch = TRUE,ylab="Departure Delay",names=top6_2011,col=c("red","green","deepskyblue","yellow","orange","darkred"))
+
+
+
+5 Average Departure Delay at Some Airports 
+
+library(magrittr)
+
+original <- c('Dallas/Fort Worth, TX','Detroit, MI', 'Seattle, WA','New York, NY','San Jose, CA','Chicago, IL','Phoenix, AZ','St. Louis, MO','Los Angeles, CA','Orlando, FL','Denver, CO','Miami, FL','Houston, TX','Austin, TX','Las Vegas, NV','Salt Lake City, UT','Tucson, AZ','Boston, MA','San Francisco, CA','Philadelphia, PA','Washington, DC','Atlanta, GA','San Diego, CA','Sacramento, CA','New Orleans, LA','San Antonio, TX','Kansas City, MO','Indianapolis, IN','Portland, OR','Baltimore, MD','Minneapolis, MN','Milwaukee, WI','Pittsburgh, PA','Cleveland, OH','Oakland, CA')
+
+data2016top6 %>%
++     filter(ORIGIN_CITY_NAME %in% originals) %>%
++     group_by(ORIGIN_CITY_NAME) %>%
++     summarize(avgstatus = mean(DEP_DELAY)) %>%
++     ggplot(aes(reorder(ORIGIN_CITY_NAME,avgstatus), y= avgstatus)) +
++     geom_point(size=3,color='forestgreen') + coord_flip() +
++     labs(x='Airports',y='Average Departure Delay(in minutes, Early departures show negative numbers.)',title='Mean Departure Delay at Some Airports in 2016')
+
+
+data2016top6 %>%
++          filter(ORIGIN_CITY_NAME %in% originals) %>%
++          group_by(ORIGIN_CITY_NAME) %>%
++          summarize(avgstatus = mean(DEP_DELAY)) %>%
++          ggplot(aes(reorder(ORIGIN_CITY_NAME,avgstatus), y= avgstatus)) +
++          geom_point(size=3,color='forestgreen') + coord_flip() +
++     labs(x='Airports',y='Average Departure Delay(Minutes)',title='Departure Delay at Major Airports in 2016')
+> 
+> data2015top6 %>%
++          filter(ORIGIN_CITY_NAME %in% originals) %>%
++          group_by(ORIGIN_CITY_NAME) %>%
++          summarize(avgstatus = mean(DEP_DELAY)) %>%
++          ggplot(aes(reorder(ORIGIN_CITY_NAME,avgstatus), y= avgstatus)) +
++          geom_point(size=3,color='forestgreen') + coord_flip() +
++     labs(x='Airports',y='Average Departure Delay(Minutes)',title='Departure Delay at Major Airports in 2015')
+> 
+> data2014top6 %>%
++          filter(ORIGIN_CITY_NAME %in% originals) %>%
++          group_by(ORIGIN_CITY_NAME) %>%
++          summarize(avgstatus = mean(DEP_DELAY)) %>%
++          ggplot(aes(reorder(ORIGIN_CITY_NAME,avgstatus), y= avgstatus)) +
++          geom_point(size=3,color='forestgreen') + coord_flip() +
++     labs(x='Airports',y='Average Departure Delay(Minutes)',title='Departure Delay at Major Airports in 2014')
+> 
+> data2013top6 %>%
++          filter(ORIGIN_CITY_NAME %in% originals) %>%
++          group_by(ORIGIN_CITY_NAME) %>%
++          summarize(avgstatus = mean(DEP_DELAY)) %>%
++          ggplot(aes(reorder(ORIGIN_CITY_NAME,avgstatus), y= avgstatus)) +
++          geom_point(size=3,color='forestgreen') + coord_flip() +
++     labs(x='Airports',y='Average Departure Delay(Minutes)',title='Departure Delay at Major Airports in 2013')
+> 
+> data2012top6 %>%
++          filter(ORIGIN_CITY_NAME %in% originals) %>%
++          group_by(ORIGIN_CITY_NAME) %>%
++          summarize(avgstatus = mean(DEP_DELAY)) %>%
++          ggplot(aes(reorder(ORIGIN_CITY_NAME,avgstatus), y= avgstatus)) +
++          geom_point(size=3,color='forestgreen') + coord_flip() +
++     labs(x='Airports',y='Average Departure Delay(Minutes)',title='Departure Delay at Major Airports in 2012')
+> 
+> data2011top6 %>%
++          filter(ORIGIN_CITY_NAME %in% originals) %>%
++          group_by(ORIGIN_CITY_NAME) %>%
++          summarize(avgstatus = mean(DEP_DELAY)) %>%
++          ggplot(aes(reorder(ORIGIN_CITY_NAME,avgstatus), y= avgstatus)) +
++          geom_point(size=3,color='forestgreen') + coord_flip() +
++     labs(x='Airports',y='Average Departure Delay(Minutes)',title='Departure Delay at Major Airports in 2011')
+
+
+
+6 Mean Arrival Delay at some airports
+data2016top6 %>%
++     filter(DEST_CITY_NAME %in% destinations) %>%
++     group_by(DEST_CITY_NAME) %>%
++     summarize(avgstatus = mean(ARR_DELAY)) %>%
++     ggplot(aes(reorder(DEST_CITY_NAME,avgstatus), y= avgstatus)) +
++     geom_point(size=3,color='forestgreen') + coord_flip() +
++     labs(x='Airports',y='Average Arrival Delay(in minutes, Early departures show negative numbers.)',title='Mean Departure Delay at Some Airports in 2016')
+
+
+
+ data2016top6 %>%
++          filter(DEST_CITY_NAME %in% destinations) %>%
++          group_by(DEST_CITY_NAME) %>%
++          summarize(avgstatus = mean(ARR_DELAY)) %>%
++          ggplot(aes(reorder(DEST_CITY_NAME,avgstatus), y= avgstatus)) +
++          geom_point(size=3,color='forestgreen') + coord_flip() +
++     labs(x='Airports',y='Average Arrival Delay(Minutes)',title='Arrival Delay at Major Airports in 2016')
+> 
+> data2015top6 %>%
++          filter(DEST_CITY_NAME %in% destinations) %>%
++          group_by(DEST_CITY_NAME) %>%
++          summarize(avgstatus = mean(ARR_DELAY)) %>%
++          ggplot(aes(reorder(DEST_CITY_NAME,avgstatus), y= avgstatus)) +
++          geom_point(size=3,color='forestgreen') + coord_flip() +
++     labs(x='Airports',y='Average Arrival Delay(Minutes)',title='Arrival Delay at Major Airports in 2015')
+> 
+> data2014top6 %>%
++          filter(DEST_CITY_NAME %in% destinations) %>%
++          group_by(DEST_CITY_NAME) %>%
++          summarize(avgstatus = mean(ARR_DELAY)) %>%
++          ggplot(aes(reorder(DEST_CITY_NAME,avgstatus), y= avgstatus)) +
++          geom_point(size=3,color='forestgreen') + coord_flip() +
++     labs(x='Airports',y='Average Arrival Delay(Minutes)',title='Arrival Delay at Major Airports in 2014')
+> 
+> data2013top6 %>%
++          filter(DEST_CITY_NAME %in% destinations) %>%
++          group_by(DEST_CITY_NAME) %>%
++          summarize(avgstatus = mean(ARR_DELAY)) %>%
++          ggplot(aes(reorder(DEST_CITY_NAME,avgstatus), y= avgstatus)) +
++          geom_point(size=3,color='forestgreen') + coord_flip() +
++     labs(x='Airports',y='Average Arrival Delay(Minutes)',title='Arrival Delay at Major Airports in 2013')
+> 
+> data2012top6 %>%
++          filter(DEST_CITY_NAME %in% destinations) %>%
++          group_by(DEST_CITY_NAME) %>%
++          summarize(avgstatus = mean(ARR_DELAY)) %>%
++          ggplot(aes(reorder(DEST_CITY_NAME,avgstatus), y= avgstatus)) +
++          geom_point(size=3,color='forestgreen') + coord_flip() +
++     labs(x='Airports',y='Average Arrival Delay(Minutes)',title='Arrival Delay at Major Airports in 2012')
+> 
+> data2011top6 %>%
++          filter(DEST_CITY_NAME %in% destinations) %>%
++          group_by(DEST_CITY_NAME) %>%
++          summarize(avgstatus = mean(ARR_DELAY)) %>%
++          ggplot(aes(reorder(DEST_CITY_NAME,avgstatus), y= avgstatus)) +
++          geom_point(size=3,color='forestgreen') + coord_flip() +
++     labs(x='Airports',y='Average Arrival Delay(Minutes)',title='Arrival Delay at Major Airports in 2011')
