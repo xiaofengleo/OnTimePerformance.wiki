@@ -15,4 +15,115 @@
 [28] "DEP_DELAY_NEW"         "ARR_TIME"              "ARR_DELAY"            
 [31] "ARR_DELAY_NEW"         "X"
 
-Some findings:
+## Code:
+library(lubridate)
+library(dplyr)
+library(ggplot2)
+
+
+> data201602 <- read.csv('201602.csv')
+> data201603 <- read.csv('201603.csv')
+> data201512 <- read.csv('201512.csv')
+> data201511 <- read.csv('201511.csv')
+> data201510 <- read.csv('201510.csv')
+> data201509 <- read.csv('201509.csv')
+> data201508 <- read.csv('201508.csv')
+> data201507 <- read.csv('201507.csv')
+> data201506 <- read.csv('201506.csv')
+> data201505 <- read.csv('201505.csv')
+> data201504 <- read.csv('201504.csv')
+> data201503 <- read.csv('201503.csv')
+> data201502 <- read.csv('201502.csv')
+> data201501 <- read.csv('201501.csv')
+> data201412 <- read.csv('201412.csv')
+> data201411 <- read.csv('201411.csv')
+> data201410 <- read.csv('201410.csv')
+> data201409 <- read.csv('201409.csv')
+> data201408 <- read.csv('201408.csv’)
+> data201407 <- read.csv('201407.csv’)
+> data201406 <- read.csv('201406.csv')
+> data201405 <- read.csv('201405.csv')
+> data201404 <- read.csv('201404.csv')
+> data201403 <- read.csv('201403.csv')
+> data201402 <- read.csv('201402.csv')
+> data201401 <- read.csv('201401.csv')
+> data201312 <- read.csv('201312.csv')
+> data201311 <- read.csv('201311.csv')
+> data201310 <- read.csv('201310.csv')
+> data201309 <- read.csv('201309.csv')
+> data201308 <- read.csv('201308.csv')
+> data201307 <- read.csv('201307.csv')
+> data201306 <- read.csv('201306.csv')
+> data201305 <- read.csv('201305.csv')
+> data201304 <- read.csv('201304.csv')
+> data201303 <- read.csv('201303.csv')
+> data201302 <- read.csv('201302.csv')
+> data201301 <- read.csv('201301.csv')
+> data201212 <- read.csv('201212.csv')
+> data201211 <- read.csv('201211.csv')
+> data201210 <- read.csv('201210.csv')
+> data201209 <- read.csv('201209.csv')
+> data201208 <- read.csv('201208.csv')
+> data201207 <- read.csv('201207.csv')
+> data201206 <- read.csv('201206.csv')
+> data201205 <- read.csv('201205.csv')
+> data201204 <- read.csv('201204.csv')
+> data201203 <- read.csv('201203.csv')
+> data201202 <- read.csv('201202.csv')
+> data201201 <- read.csv('201201.csv')
+> data201101 <- read.csv('201101.csv')
+> data201102 <- read.csv('201102.csv')
+> data201103 <- read.csv('201103.csv')
+> data201104 <- read.csv('201104.csv')
+> data201105 <- read.csv('201105.csv')
+> data201106 <- read.csv('201106.csv')
+> data201107 <- read.csv('201107.csv')
+> data201108 <- read.csv('201108.csv')
+> data201109 <- read.csv('201109.csv')
+> data201111 <- read.csv('201111.csv')
+> data201110 <- read.csv('201110.csv')
+> data201112 <- read.csv('201112.csv')
+>data2011 <- rbind(data201101,data201102,data201103,data201104,data201105,data201106,data201107,data201108,data201109,data201110,data201111,data201112)
+> data2012 <- rbind(data201201,data201202,data201203,data201204,data201205,data201206,data201207,data201208,data201209,data201210,data201211,data201212)
+> data2013 <- rbind(data201301,data201302,data201303,data201304,data201305,data201306,data201307,data201308,data201309,data201310,data201311,data201312)
+> data2014 <- rbind(data201401,data201402,data201403,data201404,data201405,data201406,data201407,data201408,data201409,data201410,data201411,data201412)
+> data2015 <- rbind(data201501,data201502,data201503,data201504,data201505,data201506,data201507,data201508,data201509,data201510,data201511,data201512)
+> data2016 <- rbind(data201601,data201602,data201603)
+
+
+//1 Show carriers’ flight map in 2016
+//To plot the fight map of the top 6 companies, additionally download the aviation support table: Master Coordinate. 
+//It has the  AirportID column, which can be used to build connection with the  On-Time Performance take, which also has the //AirportID column.
+//AirportID
+//An identification number assigned by US DOT to identify a unique airport. Use this field for airport analysis across a range of years because an airport can change its airport code and airport codes can be reused.
+
+//It also has the Longitude and Latitude Column, which are useful to mark the airport in the map.
+
+//Here goes the code to pot the flight maps.
+
+> pal <- colorRampPalette(c("#f2f2f2", "black"))
+> colors <- pal(1000)
+
+
+row2016AA <- nrow(data2016top6subAA)
+by_origin_dest <- ddply(data2016top6,c("ORIGIN_AIRPORT_ID","DEST_AIRPORT_ID"),summarise,N=length(CARRIER))
+
+by_origin_dest <- ddply(data2016top6subAA,c("ORIGIN_AIRPORT_ID","DEST_AIRPORT_ID"),summarise,N=length(CARRIER))
+
+
+map("world", col = "#f2f2f2", fill = FALSE, bg = "#191980", lwd = 0.1,
+ xlim = xlim, ylim = ylim)
+
+
+for( j in 1: nrow( head( data2016top6subAA,5000))) {
+oairport<- mastercoordinate[mastercoordinate$AIRPORT_ID == data2016top6subAA[j,]$ORIGIN_AIRPORT_ID,]
+dairport<- mastercoordinate[mastercoordinate$AIRPORT_ID == data2016top6subAA[j,]$DEST_AIRPORT_ID,]
+inter<- gcIntermediate(c(oairport[1,]$LONGITUDE,oairport[1,]$LATITUDE), c(dairport[1,]$LONGITUDE,dairport[1,]$LATITUDE),n=100)
+wantedline <- by_origin_dest %>% filter(ORIGIN_AIRPORT_ID == oairport$AIRPORT_ID & DEST_AIRPORT_ID == dairport$AIRPORT_ID)
+print(wantedline)
+cnt <- wantedline$N
+print(cnt)
+colindex <- round((cnt/maxcnt)*length(colors))
+print(colindex)
+lines(inter,col= colors[colindex[[1]]],lwd=0.8)
+}
