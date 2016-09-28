@@ -106,7 +106,7 @@ It also has the Longitude and Latitude Column, which are useful to mark the airp
 
 Here goes the code to pot the flight maps.
 > library(maps)  
-> data2016top6subAA2 <- data2016top6 %>%
+> data2016top6subAA2 <- data2016top6 %>%  
 + filter(CARRIER =='AA')  
 > pal <- colorRampPalette(c("#f2f2f2", "black"))  
 > colors <- pal(1000)   
