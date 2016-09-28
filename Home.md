@@ -105,7 +105,7 @@ An identification number assigned by US DOT to identify a unique airport. Use th
 It also has the Longitude and Latitude Column, which are useful to mark the airport in the map.
 
 Here goes the code to pot the flight maps.
-> library(maps)
+> library(maps)  
 > pal <- colorRampPalette(c("#f2f2f2", "black"))  
 > colors <- pal(1000)   
 
