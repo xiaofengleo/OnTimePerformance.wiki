@@ -1,6 +1,6 @@
 # Welcome to the OnTimePerformance wiki!
 
-This is an assignment I came across when applying for a data scientist job. The goal of it is to demonstrate ability to derive meaningful insights from a real ­world data set, and, to showcase your creativity and analytical rigor in generating and testing hypotheses. The task is to formulate a clear research framework, questions, and findings.
+The goal of this assignment is to demonstrate ability to derive meaningful insights from a real ­world data set, and, to showcase your creativity and analytical rigor in generating and testing hypotheses. The task is to formulate a clear research framework, questions, and findings.
 The data set is accessible at (http://www.transtats.bts.gov/DL_SelectFields.asp?Table_ID=236&DB_Short_Name=On-Time). It covers passenger airline travel within the United States from 1987 to the present and can be accessed here. 
 
 ### Problem: 
